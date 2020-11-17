@@ -22,7 +22,7 @@ Néanmoins, pour faire en sorte que le serpent se s'arrête plus, et qu'il avanc
 
 ## LA QUEUE DU SERPENT
 
-Suite à la réussite de cette étape, je voulais continuer sur ma lancé en ajoutant la queue au serpent, cependant, après plusieurs tentatives infructueuses, un problème de taille se présentait devant nous : devions nous utiliser un tableau de structure ou un tableau multidimensionnel ? J'ai alors décidé de reporter cette étape de quelques jours pour me laisser le temps de la réflexion. Pour continuer, j'ai réalisé le timer grâce à la fonction Microsecondes(), elle nous permet de calculer le temps que le joueur a mis dès lors qu’il a lancé la partie, jusqu’au moment où la partie s’arrête.
+Suite à la réussite de cette étape, je voulais continuer sur ma lancé en ajoutant la queue au serpent, cependant, après plusieurs tentatives infructueuses, un problème de taille se présentait devant moi : doisèje utiliser un tableau de structure ou un tableau multidimensionnel ? J'ai alors décidé de reporter cette étape de quelques jours pour me laisser le temps de la réflexion. Pour continuer, j'ai réalisé le timer grâce à la fonction Microsecondes(), elle nous permet de calculer le temps que le joueur a mis dès lors qu’il a lancé la partie, jusqu’au moment où la partie s’arrête.
 
 A la base, j'étais allé sur l'idée d'utiliser la fonction Microsecondes() en convertissant en temps réel le résultat de la dite fonction sous forme de chaîne de caractères, puis de récupérer une à une les valeurs qui m'intéressaient. Néanmoins, cette idée n'a pas aboutie car :
 •cette solution était lourde et peu optimisée
@@ -31,13 +31,13 @@ A la base, j'étais allé sur l'idée d'utiliser la fonction Microsecondes() en 
 
 C'est pourquoi j'ai décidé d'utiliser une nouvelle variable: à savoir la variable secondes, qui va s'incrémenter en fonction de microsecondes()et de la variable suivant,elle-même incrémentée par la constante définie CYCLE.
 
-Néanmoins, un problème subsistait: la vitesse du serpent était contrainte : le serpent avançait toutes les secondes. Afin d'accélérer sa vitesse, je me suis appliqué à séparer le timer de la vitesse du serpent. Ainsi, la vitesse du serpent n'était plus dépendante de la variable suivant mais était influencée par la variable celerite. Le timer est enfin prêt, je peux désormais reprendre où nous je m'étais arrêté : réaliser la queue du serpent.
+Néanmoins, un problème subsistait: la vitesse du serpent était contrainte : le serpent avançait toutes les secondes. Afin d'accélérer sa vitesse, je me suis appliqué à séparer le timer de la vitesse du serpent. Ainsi, la vitesse du serpent n'était plus dépendante de la variable suivant mais était influencée par la variable celerite. Le timer est enfin prêt, je peux désormais reprendre où je m'étais arrêté : réaliser la queue du serpent.
 
-Pour ce faire, j'ai dans un premier temps essayé avec un tableau multidimensionnel, de type queue[taille][2], dans la deuxième dimension nous y avions mis stockés les positions Y et X, bien que les résultats aient été plutôt concluant, je me suis rendu compte que la queue était « un bloc » et non pas une multitude de segment indépendant.
+Pour ce faire, j'ai dans un premier temps essayé avec un tableau multidimensionnel, de type queue[taille][2], dans la deuxième dimension j'y avions mis stockés les positions Y et X, bien que les résultats aient été plutôt concluant, je me suis rendu compte que la queue était « un bloc » et non pas une multitude de segment indépendant.
 
 Prenant conscience de cette faille, j'ai décidé de revoir ma façon de concevoir la queue puis j'en ai conclu qu'il fallait abandonner le tableau multidimensionnel pour une structure, cette solution sera plus concluante puisqu'elle permet de faire de chaque composant de la queue une partie indépendante. On peut ainsi retravailler une à une les valeurs correspondantes des positions X actuelle, Y actuelle;mais aussi et surtout user des anciennes valeurs de X et Y.
 
-Nous avons pu grâce à cette structure jouer avec les positions successives que le Snake aura parcouru, ce qui rendra plus facile l’ajout de nouveaux segments et surtout la prise de virage
+J'ai pu grâce à cette structure jouer avec les positions successives que le Snake aura parcouru, ce qui rendra plus facile l’ajout de nouveaux segments et surtout la prise de virage
 
 ## COLLISIONS ET SCORE
 
